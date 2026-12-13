@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy Me a Warm Coffee ☕ | Wow Walking</title>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --card: #11192e;
+      --card-border: rgba(255, 255, 255, 0.09);
+      --gold: #f59e0b;
+      --gold-hover: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #162344 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .coffee-icon {
+      font-size: 42px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    h1 {
+      font-size: 23px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn span {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      margin-top: 3px;
+      opacity: 0.85;
+    }
+    .tab-btn.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--gold);
+      color: var(--text);
+    }
+    .qr-box {
+      background: #ffffff;
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 16px;
+      padding: 12px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .network-note {
+      font-size: 12.5px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .address-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #e2e8f0;
+      word-break: break-all;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      user-select: all;
+    }
+    .copy-btn {
+      width: 100%;
+      background: var(--gold);
+      color: #090d16;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+    .copy-btn:active { transform: scale(0.98); }
+    .copy-btn.copied {
+      background: var(--success);
+      color: #ffffff;
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">WOW WALKING • 4K HDR</div>
+    <span class="coffee-icon">☕❄️</span>
+    <h1>Treat Me to a Warm Coffee</h1>
+    <p class="subtitle">
+      Filming 4K 60fps HDR walking tours in freezing -8°C Moscow nights takes hours outdoors. If you enjoy walking along, thank you for fueling the next walk!
+    </p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="selectNet('bep20', this)">
+        USDT BEP-20
+        <span>Lowest Fee</span>
+      </button>
+      <button class="tab-btn" onclick="selectNet('ton', this)">
+        USDT TON
+        <span>Fast &amp; Easy</span>
+      </button>
+      <button class="tab-btn" onclick="selectNet('trc20', this)">
+        USDT TRC-20
+        <span>Tron Network</span>
+      </button>
+    </div>
+
+    <div class="qr-box">
+      <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=0x60ebD60E84eCc49049fcC17CED92DFe709882BeB" alt="USDT Wallet QR Code" />
+    </div>
+
+    <div class="network-note" id="net-note">Send only USDT via BNB Smart Chain (BEP-20)</div>
+    <div class="address-box" id="wallet-addr">0x60ebD60E84eCc49049fcC17CED92DFe709882BeB</div>
+
+    <button class="copy-btn" id="copy-btn" onclick="copyAddress()">Copy USDT Address</button>
+
+    <div class="footer">Thank you for watching &amp; walking with me! 🤍</div>
+  </div>
+
+  <script>
+    const networks = {
+      bep20: {
+        address: "0x60ebD60E84eCc49049fcC17CED92DFe709882BeB",
+        note: "Send only USDT via BNB Smart Chain (BEP-20)"
+      },
+      ton: {
+        address: "UQD6dk5__dSpwWXo0Mj4TjwO5LSWOXM7EO5Tj0IiHda_erO6",
+        note: "Send only USDT via TON Network"
+      },
+      trc20: {
+        address: "TT82RfaMC53nidtMHMcrupNdvvVuEckCkw",
+        note: "Send only USDT via TRON (TRC-20)"
+      }
+    };
+
+    let currentAddress = networks.bep20.address;
+    const qrImg = document.getElementById("qr-img");
+
+    qrImg.onerror = function () {
+      this.src = "https://quickchart.io/qr?size=240&text=" + encodeURIComponent(currentAddress);
+    };
+
+    function selectNet(key, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentAddress = networks[key].address;
+      document.getElementById("wallet-addr").textContent = currentAddress;
+      document.getElementById("net-note").textContent = networks[key].note;
+      qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=" + encodeURIComponent(currentAddress);
+      const copyBtn = document.getElementById("copy-btn");
+      copyBtn.textContent = "Copy USDT Address";
+      copyBtn.classList.remove("copied");
+    }
+
+    function copyAddress() {
+      const btn = document.getElementById("copy-btn");
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(currentAddress).then(showCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+      function fallbackCopy() {
+        const ta = document.createElement("textarea");
+        ta.value = currentAddress;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showCopied();
+      }
+      function showCopied() {
+        btn.textContent = "Address Copied! ✓";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "Copy USDT Address";
+          btn.classList.remove("copied");
+        }, 2500);
+      }
+    }
+  </script>
+</body>
+</html>
